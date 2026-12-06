@@ -719,9 +719,10 @@ img {
 }
 
 .home-hero {
-  background: var(--color-surface);
   border-bottom: 1px solid var(--color-border);
-  /* Bracket block sits close under the header, attached to the logo area. */
+  /* Full viewport below the header, same idea as the original 100dvh - 70px hero. */
+  min-height: calc(100vh - var(--home-header-block));
+  min-height: calc(100dvh - var(--home-header-block));
   padding-block: 2.25rem 4rem;
 }
 
