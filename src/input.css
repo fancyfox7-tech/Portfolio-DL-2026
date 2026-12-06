@@ -110,7 +110,8 @@ img {
 */
 .card-tile-shade {
   /* Stronger than the baked PNG vignette on other cards — DS tile is flatter.
-     Main wash: dark from the bottom, lightening upward. */
+     Main wash: dark from the bottom, lightening upward.
+     Keep a very soft top wash so the tile still reads recessed. */
   background-image:
     linear-gradient(
       0deg,
@@ -118,10 +119,16 @@ img {
       rgba(0, 0, 0, 0.22) 28%,
       transparent 58%
     ),
+    linear-gradient(
+      180deg,
+      rgba(0, 0, 0, 0.14) 0%,
+      rgba(0, 0, 0, 0.04) 18%,
+      transparent 36%
+    ),
     radial-gradient(
       ellipse 120% 80% at 50% 50%,
-      transparent 40%,
-      rgba(0, 0, 0, 0.18) 100%
+      transparent 45%,
+      rgba(0, 0, 0, 0.10) 100%
     );
   opacity: 1;
   transition: opacity 0.45s var(--ease-standard);
