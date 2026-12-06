@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 980" fill="none" role="img" aria-labelledby="archTitle archDesc">
+  <title id="archTitle">DL_ architecture - Figma source of truth to code</title>
+  <desc id="archDesc">Figma feeds tokens through Style Dictionary into React components, Storybook, and GitHub. Agents read rules and metadata. Humans sign off.</desc>
+  <rect width="720" height="980" fill="#FFFFFF"/>
+
+  <text x="40" y="48" font-family="'Fira Code', ui-monospace, monospace" font-size="13" fill="#A63D1F">02 /</text>
+  <text x="78" y="48" font-family="'Fira Code', ui-monospace, monospace" font-size="13" fill="#111111">Architecture</text>
+  <text x="40" y="84" font-family="Inter, system-ui, sans-serif" font-size="22" font-weight="700" fill="#111111">Figma stays the source of truth.</text>
+  <text x="40" y="112" font-family="Inter, system-ui, sans-serif" font-size="15" fill="#111111">Code syncs from design. Agents read rules. I keep the checkpoints.</text>
+
+  <!-- 1 Figma SoT -->
+  <rect x="40" y="148" width="640" height="148" rx="16" fill="#FFFFFF" stroke="#A63D1F" stroke-width="1.5"/>
+  <text x="64" y="180" font-family="'Fira Code', ui-monospace, monospace" font-size="11" fill="#A63D1F">SOURCE OF TRUTH</text>
+  <text x="64" y="212" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="700" fill="#111111">Figma</text>
+  <text x="64" y="240" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#111111">Brand · variables · components · shells · MUST / NEVER</text>
+  <text x="64" y="268" font-family="'Fira Code', ui-monospace, monospace" font-size="12" fill="#555555">Never reverse this</text>
+
+  <!-- arrow -->
+  <path d="M360 310 V338" stroke="#111111" stroke-width="1.5"/>
+  <path d="M354 330 L360 340 L366 330" fill="#111111"/>
+
+  <!-- 2 Style Dictionary -->
+  <rect x="40" y="348" width="640" height="120" rx="16" fill="#F5F5F5" stroke="#E5E5E5"/>
+  <text x="64" y="380" font-family="'Fira Code', ui-monospace, monospace" font-size="11" fill="#555555">PIPELINE</text>
+  <text x="64" y="412" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="700" fill="#111111">Style Dictionary</text>
+  <text x="64" y="440" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#111111">Primitives → semantic · CSS variables</text>
+
+  <!-- arrow -->
+  <path d="M360 482 V510" stroke="#111111" stroke-width="1.5"/>
+  <path d="M354 502 L360 512 L366 502" fill="#111111"/>
+
+  <!-- 3 Library + Proof (two cards) -->
+  <rect x="40" y="520" width="308" height="132" rx="16" fill="#FFFFFF" stroke="#E5E5E5"/>
+  <text x="64" y="552" font-family="'Fira Code', ui-monospace, monospace" font-size="11" fill="#555555">LIBRARY</text>
+  <text x="64" y="584" font-family="Inter, system-ui, sans-serif" font-size="17" font-weight="700" fill="#111111">React + Tailwind</text>
+  <text x="64" y="612" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#111111">Components · metadata</text>
+
+  <rect x="372" y="520" width="308" height="132" rx="16" fill="#FFFFFF" stroke="#E5E5E5"/>
+  <text x="396" y="552" font-family="'Fira Code', ui-monospace, monospace" font-size="11" fill="#555555">PROOF</text>
+  <text x="396" y="584" font-family="Inter, system-ui, sans-serif" font-size="17" font-weight="700" fill="#111111">Storybook</text>
+  <text x="396" y="612" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#111111">GitHub · PRs · Pages</text>
+
+  <!-- join Library + Proof into Agents (plain lines; arrow only on final drop) -->
+  <path d="M194 666 V694" stroke="#111111" stroke-width="1.5"/>
+  <path d="M526 666 V694" stroke="#111111" stroke-width="1.5"/>
+  <path d="M194 694 H526" stroke="#111111" stroke-width="1.5"/>
+  <path d="M360 694 V722" stroke="#111111" stroke-width="1.5"/>
+  <path d="M354 714 L360 724 L366 714" fill="#111111"/>
+
+  <!-- 4 Agents -->
+  <rect x="40" y="732" width="640" height="160" rx="16" fill="#F5F5F5" stroke="#E5E5E5"/>
+  <text x="64" y="764" font-family="'Fira Code', ui-monospace, monospace" font-size="11" fill="#555555">CONSUMERS</text>
+  <text x="64" y="796" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="700" fill="#111111">Agents</text>
+  <text x="64" y="824" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#111111">Read AGENTS.md · follow metadata · compose in bounds</text>
+  <text x="64" y="860" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="600" fill="#A63D1F">I sign off</text>
+
+  <text x="40" y="940" font-family="'Fira Code', ui-monospace, monospace" font-size="12" fill="#555555">Stack: Figma · Style Dictionary · React 18 · Tailwind · Vite · Storybook · GitHub</text>
+</svg>

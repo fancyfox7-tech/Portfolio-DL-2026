@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 420" fill="none" role="img" aria-labelledby="wfTitle wfDesc">
+  <title id="wfTitle">How I built DL_ — workflow</title>
+  <desc id="wfDesc">Five steps: research and references, brand locked first, prove the pipeline with Button, make the system agent-clear, verify in Storybook and PRs.</desc>
+  <rect width="1120" height="420" fill="#FFFFFF"/>
+  <text x="40" y="48" font-family="'Fira Code', ui-monospace, monospace" font-size="13" fill="#A63D1F">01 /</text>
+  <text x="78" y="48" font-family="'Fira Code', ui-monospace, monospace" font-size="13" fill="#111111">Workflow</text>
+  <text x="40" y="84" font-family="Inter, system-ui, sans-serif" font-size="22" font-weight="700" fill="#111111">Brand before scale. Pipeline before library.</text>
+
+  <!-- connector line -->
+  <line x1="120" y1="220" x2="1000" y2="220" stroke="#E5E5E5" stroke-width="2"/>
+
+  <!-- step 1 -->
+  <circle cx="160" cy="220" r="10" fill="#111111"/>
+  <rect x="70" y="140" width="180" height="56" rx="12" fill="#F5F5F5" stroke="#E5E5E5"/>
+  <text x="160" y="164" text-anchor="middle" font-family="'Fira Code', ui-monospace, monospace" font-size="11" fill="#555555">01</text>
+  <text x="160" y="184" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="600" fill="#111111">Research</text>
+  <text x="160" y="270" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="#111111">Best practices</text>
+  <text x="160" y="290" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="#111111">References · tile</text>
+
+  <!-- step 2 -->
+  <circle cx="340" cy="220" r="10" fill="#111111"/>
+  <rect x="250" y="140" width="180" height="56" rx="12" fill="#F5F5F5" stroke="#E5E5E5"/>
+  <text x="340" y="164" text-anchor="middle" font-family="'Fira Code', ui-monospace, monospace" font-size="11" fill="#555555">02</text>
+  <text x="340" y="184" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="600" fill="#111111">Brand first</text>
+  <text x="340" y="270" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="#111111">Palette · type</text>
+  <text x="340" y="290" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="#111111">Rules · craft</text>
+
+  <!-- step 3 accent -->
+  <circle cx="520" cy="220" r="12" fill="#A63D1F"/>
+  <rect x="430" y="140" width="180" height="56" rx="12" fill="#FFFFFF" stroke="#A63D1F" stroke-width="1.5"/>
+  <text x="520" y="164" text-anchor="middle" font-family="'Fira Code', ui-monospace, monospace" font-size="11" fill="#A63D1F">03</text>
+  <text x="520" y="184" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="600" fill="#111111">Prove small</text>
+  <text x="520" y="270" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="#111111">Button end-to-end</text>
+  <text x="520" y="290" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="#111111">Figma → code</text>
+
+  <!-- step 4 -->
+  <circle cx="700" cy="220" r="10" fill="#111111"/>
+  <rect x="610" y="140" width="180" height="56" rx="12" fill="#F5F5F5" stroke="#E5E5E5"/>
+  <text x="700" y="164" text-anchor="middle" font-family="'Fira Code', ui-monospace, monospace" font-size="11" fill="#555555">04</text>
+  <text x="700" y="184" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="600" fill="#111111">Agent-clear</text>
+  <text x="700" y="270" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="#111111">Metadata · MUST</text>
+  <text x="700" y="290" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="#111111">Shells · NEVER</text>
+
+  <!-- step 5 -->
+  <circle cx="880" cy="220" r="10" fill="#111111"/>
+  <rect x="790" y="140" width="180" height="56" rx="12" fill="#F5F5F5" stroke="#E5E5E5"/>
+  <text x="880" y="164" text-anchor="middle" font-family="'Fira Code', ui-monospace, monospace" font-size="11" fill="#555555">05</text>
+  <text x="880" y="184" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="600" fill="#111111">Verify</text>
+  <text x="880" y="270" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="#111111">Storybook · audit</text>
+  <text x="880" y="290" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="#111111">Reviewed PRs</text>
+
+  <text x="40" y="370" font-family="'Fira Code', ui-monospace, monospace" font-size="12" fill="#555555">Human checkpoints stay mine. AI accelerates execution.</text>
+</svg>

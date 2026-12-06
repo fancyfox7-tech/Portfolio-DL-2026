@@ -39,18 +39,17 @@ img {
   50%       { opacity: 0.07; transform: scale(1.04); }
 }
 
-/* ── Card image — grayscale → colour on hover ── */
+/* ── Card image — grayscale by default; colour only on fine-pointer hover ── */
 .card-image {
   filter: grayscale(100%) contrast(1.05);
   transition: filter 0.45s var(--ease-standard);
-}
-.card:hover .card-image {
-  filter: grayscale(0%);
 }
 
 /* ── Case-study card ── */
 .card {
   position: relative;
+  /* Let vertical page scroll win over sticky :hover / transform on touch */
+  touch-action: pan-y;
   transition: transform 0.35s var(--ease-standard), box-shadow 0.35s var(--ease-standard);
 }
 /* Ambient terracotta pulse — matches .article-card treatment */
@@ -68,10 +67,6 @@ img {
   position: relative;
   z-index: 1;
 }
-.card:hover {
-  transform: translateY(-4px) scale(1.015);
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.10);
-}
 /* Terracotta bottom border animates in */
 .card::after {
   content: '';
@@ -82,15 +77,14 @@ img {
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 0.35s var(--ease-standard);
-}
-.card:hover::after {
-  transform: scaleX(1);
+  pointer-events: none;
 }
 
 /* ── Article card — pulsing accent gradient + same lift/shadow ── */
 .article-card {
   position: relative;
   overflow: hidden;
+  touch-action: pan-y;
   transition: transform 0.35s var(--ease-standard), box-shadow 0.35s var(--ease-standard);
 }
 /* Ambient terracotta pulse — always running, contained to card */
@@ -109,19 +103,38 @@ img {
   position: relative;
   z-index: 1;
 }
-.article-card:not(.article-card-disabled):hover {
-  transform: translateY(-4px) scale(1.015);
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.10);
-}
 
 /* ── Documaster card gradient overlay — hidden by default, revealed on hover ── */
 .card-overlay-documaster {
   background-image: linear-gradient(168.85deg, rgba(71, 88, 105, 0.1) 0%, rgba(166, 61, 31, 0.15) 83.333%);
   opacity: 0;
   transition: opacity 0.45s var(--ease-standard);
+  pointer-events: none;
 }
-.card:hover .card-overlay-documaster {
-  opacity: 1;
+
+/*
+  Hover lift / colour / border only on real pointer devices.
+  On touch, sticky :hover + transform fights the scroll gesture
+  (finger on card → page won't scroll unless you hit the gaps).
+*/
+@media (hover: hover) and (pointer: fine) {
+  .card:hover .card-image {
+    filter: grayscale(0%);
+  }
+  .card:hover {
+    transform: translateY(-4px) scale(1.015);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.10);
+  }
+  .card:hover::after {
+    transform: scaleX(1);
+  }
+  .card:hover .card-overlay-documaster {
+    opacity: 1;
+  }
+  .article-card:not(.article-card-disabled):hover {
+    transform: translateY(-4px) scale(1.015);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.10);
+  }
 }
 
 /* ── Hero ambient gradients — warm + cool pulsing ── */
@@ -197,9 +210,12 @@ img {
   transform-origin: left;
   transition: transform 0.35s var(--ease-standard);
   z-index: 2;
+  pointer-events: none;
 }
-.article-card:not(.article-card-disabled):hover::after {
-  transform: scaleX(1);
+@media (hover: hover) and (pointer: fine) {
+  .article-card:not(.article-card-disabled):hover::after {
+    transform: scaleX(1);
+  }
 }
 
 /* ── Section-scoped gradients — warm + cool, matching hero intensity ── */
@@ -378,17 +394,40 @@ img {
 }
 
 /* ── How I Work — connected nodes ── */
-.hiw-node {
+/* Glow lives as a sibling inside .hiw-node-wrap (behind the button) so the
+   radial pulse matches homepage and never warps the 40×40 circle. */
+.hiw-node-wrap {
   position: relative;
-  isolation: isolate;
   width: 40px;
   height: 40px;
+  flex: 0 0 40px;
+  display: block;
+  overflow: visible;
+  z-index: 0;
+}
+.hiw-node-wrap:has(.hiw-node-active) {
+  z-index: 2;
+}
+.hiw-node {
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  min-height: 40px;
+  max-width: 40px;
+  max-height: 40px;
+  aspect-ratio: 1 / 1;
+  padding: 0;
+  margin: 0;
   border-radius: 999px;
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
   font-family: var(--font-mono);
   font-size: 13px;
+  line-height: 1;
   transition: transform 300ms var(--ease-standard), background-color 300ms var(--ease-standard), border-color 300ms var(--ease-standard), color 300ms var(--ease-standard);
 }
 .hiw-node-active {
@@ -410,6 +449,8 @@ img {
   outline-offset: 3px;
 }
 .hiw-node-label {
+  position: relative;
+  z-index: 1;
   transition: color 300ms var(--ease-standard);
 }
 .hiw-card-body-fade {
@@ -423,27 +464,36 @@ img {
   transition: left 300ms var(--ease-standard);
 }
 
-/* Pulsing glow behind the active node */
+/* Pulsing glow behind the active node (homepage + case study) */
 @keyframes nodeGlowPulse {
   0%, 100% { opacity: 0.25; transform: translate(-50%, -50%) scale(1); }
   50%       { opacity: 0.55; transform: translate(-50%, -50%) scale(1.3); }
 }
 
-.node-glow-active {
+.hiw-node-glow {
   position: absolute;
   top: 50%;
   left: 50%;
   width: 70px;
   height: 70px;
   border-radius: 50%;
-  background: radial-gradient(circle, #A63D1F, transparent 70%);
-  animation: nodeGlowPulse 2.4s ease-in-out infinite;
+  transform: translate(-50%, -50%);
   pointer-events: none;
-  z-index: -1;
+  z-index: 0;
+  opacity: 0;
+}
+.node-glow-active {
+  background: radial-gradient(circle, #A63D1F, transparent 70%);
+  opacity: 0.25;
+  animation: nodeGlowPulse 2.4s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .node-glow-active { animation: none; opacity: 0.2; }
+  .node-glow-active {
+    animation: none;
+    opacity: 0.2;
+    transform: translate(-50%, -50%) scale(1);
+  }
 }
 
 /* ── Reduced motion ── */

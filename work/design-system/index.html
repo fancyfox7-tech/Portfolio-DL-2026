@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DL_ · Design System - DL_</title>
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="DL_ · Design System · [DL_]" />
+  <meta property="og:description" content="The system was never optional. Agents made that obvious. How I built an agentic design system - brand first, Figma as source of truth, rules clear enough to follow." />
+  <meta property="og:image" content="https://desilazova.com/og-image.png" />
+  <meta property="og:image:width" content="2400" />
+  <meta property="og:image:height" content="1260" />
+  <meta property="og:url" content="https://desilazova.com/work/design-system/" />
+  <link rel="canonical" href="https://desilazova.com/work/design-system/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="DL_ · Design System · [DL_]" />
+  <meta name="twitter:description" content="The system was never optional. Agents made that obvious. How I built an agentic design system - brand first, Figma as source of truth, rules clear enough to follow." />
+  <meta name="twitter:image" content="https://desilazova.com/og-image.png" />
+
+  <link rel="icon" type="image/png" href="../../favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../dist/output.css" />
+</head>
+<body class="bg-white text-text font-sans antialiased">
+
+  <div class="body-grad-cool"></div>
+
+  <!-- ─── Nav ─── -->
+  <nav class="sticky top-0 z-50 bg-[rgba(255,255,255,0.92)] border-b border-border backdrop-blur-sm">
+    <div class="max-w-[1440px] mx-auto flex h-[70px] items-center justify-between px-5 sm:px-10 lg:px-16 xl:px-40">
+      <span class="font-mono font-medium text-text text-[15px] tracking-[0.6px]">[DL_]</span>
+      <div class="hidden sm:flex items-center gap-6 md:gap-8 font-mono text-text text-[13px]">
+        <a href="/#work"       class="hover:text-accent transition-colors duration-300">Work</a>
+        <a href="/#how-i-work" class="hidden md:inline hover:text-accent transition-colors duration-300">Process</a>
+        <a href="/#about"      class="hover:text-accent transition-colors duration-300">About</a>
+        <a href="/#articles"   class="hover:text-accent transition-colors duration-300">Articles</a>
+        <a href="/#contact"    class="hover:text-accent transition-colors duration-300">Contact</a>
+      </div>
+      <div class="flex items-center gap-3">
+        <span class="hidden sm:inline-flex items-center gap-[6px] text-green-700 font-mono text-[11px]">
+          <span class="relative flex h-[6px] w-[6px]">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+            <span class="relative inline-flex h-[6px] w-[6px] rounded-full bg-green-500"></span>
+          </span>
+          Open to Work
+        </span>
+        <a href="https://drive.google.com/uc?export=download&id=1XcTO_O9p-34pGpT_8CcOZwiL8PDdYiPG"
+           target="_blank" rel="noopener noreferrer"
+           class="cv-trigger hidden sm:inline-block border border-text font-mono text-text text-xs px-4 py-[7px] rounded-full hover:border-accent hover:text-accent transition-colors duration-300">
+          Download CV
+        </a>
+        <button id="mobile-menu-btn"
+                class="sm:hidden flex items-center justify-center w-9 h-9 shrink-0 -mr-1"
+                aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-menu">
+          <span class="hamburger"><span></span></span>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu"
+         class="sm:hidden hidden flex-col border-t border-border bg-[rgba(255,255,255,0.98)] backdrop-blur-sm px-5 absolute top-full left-0 right-0">
+      <a href="/#work"       class="font-mono text-text text-sm py-[14px] border-b border-border hover:text-accent transition-colors duration-300">Work</a>
+      <a href="/#how-i-work" class="font-mono text-text text-sm py-[14px] border-b border-border hover:text-accent transition-colors duration-300">Process</a>
+      <a href="/#about"      class="font-mono text-text text-sm py-[14px] border-b border-border hover:text-accent transition-colors duration-300">About</a>
+      <a href="/#articles"   class="font-mono text-text text-sm py-[14px] border-b border-border hover:text-accent transition-colors duration-300">Articles</a>
+      <a href="/#contact"    class="font-mono text-text text-sm py-[14px] hover:text-accent transition-colors duration-300">Contact</a>
+    </div>
+  </nav>
+
+  <!-- ─── Page content ─── -->
+  <div class="max-w-[1440px] mx-auto flex flex-col gap-[60px] md:gap-[96px]
+              px-5 sm:px-10 lg:px-16 xl:px-40
+              pt-[60px] md:pt-[100px] pb-[96px] md:pb-[140px]">
+
+    <!-- Back + breadcrumb -->
+    <div class="flex flex-col gap-2">
+      <a href="/#work"
+         class="font-mono text-[#666] text-[13px] hover:text-accent transition-colors duration-300">← Work</a>
+      <p class="font-mono text-text text-[13px]">05 / DL_ · Design System</p>
+    </div>
+
+    <!-- ─── Hero ─── -->
+    <div class="flex flex-col gap-8 md:gap-10">
+      <div class="flex flex-col leading-[1.08] tracking-[-1.5px]">
+        <p class="font-mono font-normal text-text
+                  text-[28px] sm:text-[40px] lg:text-[52px] xl:text-[64px]">
+          I knew what a year of this cost.
+        </p>
+        <p class="font-sans font-extrabold text-accent
+                  text-[28px] sm:text-[40px] lg:text-[52px] xl:text-[64px]">
+          I built the system in days.
+        </p>
+      </div>
+
+      <p class="font-sans text-text text-[16px] md:text-[18px] leading-[1.75] w-full max-w-[680px]">
+        The system was never optional. Agents made that obvious. This is how I built an agentic design system - brand first, Figma as source of truth, rules clear enough that AI follows instead of guessing - on evenings and weekends around full-time work, because I still fire on this craft.
+      </p>
+
+      <!-- Meta -->
+      <div class="flex flex-col sm:flex-row border border-border rounded-2xl overflow-hidden">
+        <div class="flex flex-[1_0_0] flex-col gap-[6px] px-5 sm:px-6 py-6 sm:py-8 border-b sm:border-b-0 sm:border-r border-border">
+          <p class="font-mono text-[#555] text-[10px] tracking-[0.88px] uppercase">Platform</p>
+          <p class="font-sans font-semibold text-text text-[13px] md:text-[14px] leading-[1.45]">Personal agentic design system</p>
+        </div>
+        <div class="flex flex-[1_0_0] flex-col gap-[6px] px-5 sm:px-6 py-6 sm:py-8 border-b sm:border-b-0 sm:border-r border-border">
+          <p class="font-mono text-[#555] text-[10px] tracking-[0.88px] uppercase">Scope</p>
+          <p class="font-sans font-semibold text-text text-[13px] md:text-[14px] leading-[1.45]">Brand · tokens · components · agent rules</p>
+        </div>
+        <div class="flex flex-[1_0_0] flex-col gap-[6px] px-5 sm:px-6 py-6 sm:py-8 border-b sm:border-b-0 sm:border-r border-border">
+          <p class="font-mono text-[#555] text-[10px] tracking-[0.88px] uppercase">My Role</p>
+          <p class="font-sans font-semibold text-text text-[13px] md:text-[14px] leading-[1.45]">Solo designer / builder</p>
+        </div>
+        <div class="flex flex-[1_0_0] flex-col gap-[6px] px-5 sm:px-6 py-6 sm:py-8 border-b sm:border-b-0 sm:border-r border-border">
+          <p class="font-mono text-[#555] text-[10px] tracking-[0.88px] uppercase">Build window</p>
+          <p class="font-sans font-semibold text-text text-[13px] md:text-[14px] leading-[1.45]">~2 to 2.5 focused days · core build</p>
+        </div>
+        <div class="flex flex-[1_0_0] flex-col gap-[6px] px-5 sm:px-6 py-6 sm:py-8">
+          <p class="font-mono text-[#555] text-[10px] tracking-[0.88px] uppercase">Stack</p>
+          <p class="font-sans font-semibold text-text text-[13px] md:text-[14px] leading-[1.45]">Figma · Cursor · React · Storybook</p>
+        </div>
+      </div>
+
+      <!-- Tags (same badge pattern as other case studies) -->
+      <div class="flex flex-wrap gap-2">
+        <span class="border border-border font-mono text-text text-[12px] px-3 py-[5px] rounded-full">[Design System_]</span>
+        <span class="border border-border font-mono text-text text-[12px] px-3 py-[5px] rounded-full">[AI Agent_]</span>
+        <span class="border border-border font-mono text-text text-[12px] px-3 py-[5px] rounded-full">[Figma SoT_]</span>
+        <span class="border border-border font-mono text-text text-[12px] px-3 py-[5px] rounded-full">[Systems Thinking_]</span>
+        <span class="border border-border font-mono text-text text-[12px] px-3 py-[5px] rounded-full">[Design Craft_]</span>
+        <span class="border border-border font-mono text-text text-[12px] px-3 py-[5px] rounded-full">[Brand First_]</span>
+        <span class="border border-border font-mono text-text text-[12px] px-3 py-[5px] rounded-full">[Storybook_]</span>
+      </div>
+
+      <!-- Interactive workflow (How I Work visual language) -->
+      <div class="flex flex-col gap-6 md:gap-8 w-full" id="ds-workflow">
+        <div class="flex flex-col gap-2">
+          <p class="font-mono text-[13px]">
+            <span class="text-accent">00 /</span>&nbsp;<span class="text-text">How I built it</span>
+          </p>
+          <p class="font-sans font-semibold text-text text-[18px] md:text-[20px] leading-[1.35]">
+            Five locks before the library could grow.
+          </p>
+          <p class="font-sans text-text text-[14px] md:text-[15px] leading-[1.55] max-w-[640px]">
+            Research what earned a place. Lock the brand. Prove the pipeline on one component. Make the system agent-clear. Verify in Storybook and review. Click a stage for the detail I refused to skip.
+          </p>
+        </div>
+
+        <div class="relative flex items-start justify-between gap-1 sm:gap-0 pt-8 pb-4 overflow-visible" id="ds-wf-rail">
+          <div class="absolute top-[calc(2rem+20px)] left-[10%] right-[10%] h-px bg-[rgba(0,0,0,0.15)] pointer-events-none hidden sm:block" aria-hidden="true"></div>
+
+          <div class="relative flex-1 min-w-[72px] sm:min-w-0 flex flex-col items-center gap-3">
+            <div class="hiw-node-wrap">
+              <span class="hiw-node-glow node-glow-active" aria-hidden="true"></span>
+              <button type="button" class="hiw-node hiw-node-active" data-node="0" aria-pressed="true" aria-label="Research">01</button>
+            </div>
+            <p class="hiw-node-label font-sans font-semibold text-text text-center text-[12px] sm:text-[13px] leading-[1.3] max-w-[110px]">Research</p>
+          </div>
+
+          <div class="relative flex-1 min-w-[72px] sm:min-w-0 flex flex-col items-center gap-3">
+            <div class="hiw-node-wrap">
+              <span class="hiw-node-glow" aria-hidden="true"></span>
+              <button type="button" class="hiw-node hiw-node-inactive" data-node="1" aria-pressed="false" aria-label="Brand first">02</button>
+            </div>
+            <p class="hiw-node-label font-sans font-normal text-[#888] text-center text-[12px] sm:text-[13px] leading-[1.3] max-w-[110px]">Brand first</p>
+          </div>
+
+          <div class="relative flex-1 min-w-[72px] sm:min-w-0 flex flex-col items-center gap-3">
+            <div class="hiw-node-wrap">
+              <span class="hiw-node-glow" aria-hidden="true"></span>
+              <button type="button" class="hiw-node hiw-node-inactive" data-node="2" aria-pressed="false" aria-label="Prove small">03</button>
+            </div>
+            <p class="hiw-node-label font-sans font-normal text-[#888] text-center text-[12px] sm:text-[13px] leading-[1.3] max-w-[110px]">Prove small</p>
+          </div>
+
+          <div class="relative flex-1 min-w-[72px] sm:min-w-0 flex flex-col items-center gap-3">
+            <div class="hiw-node-wrap">
+              <span class="hiw-node-glow" aria-hidden="true"></span>
+              <button type="button" class="hiw-node hiw-node-inactive" data-node="3" aria-pressed="false" aria-label="Agent-clear">04</button>
+            </div>
+            <p class="hiw-node-label font-sans font-normal text-[#888] text-center text-[12px] sm:text-[13px] leading-[1.3] max-w-[110px]">Agent-clear</p>
+          </div>
+
+          <div class="relative flex-1 min-w-[72px] sm:min-w-0 flex flex-col items-center gap-3">
+            <div class="hiw-node-wrap">
+              <span class="hiw-node-glow" aria-hidden="true"></span>
+              <button type="button" class="hiw-node hiw-node-inactive" data-node="4" aria-pressed="false" aria-label="Verify">05</button>
+            </div>
+            <p class="hiw-node-label font-sans font-normal text-[#888] text-center text-[12px] sm:text-[13px] leading-[1.3] max-w-[110px]">Verify</p>
+          </div>
+        </div>
+
+        <div class="relative" id="ds-wf-card-outer">
+          <div class="hiw-card-pointer absolute -top-[6px] w-3 h-3 bg-white border-t border-l border-[rgba(0,0,0,0.15)] rotate-45" id="ds-wf-card-pointer" aria-hidden="true"></div>
+          <div class="hiw-card-frame bg-white border border-[rgba(0,0,0,0.15)] rounded-2xl" id="ds-wf-card-frame">
+            <div class="hiw-card-body-fade px-6 sm:px-7 py-6" id="ds-wf-card-inner" aria-live="polite">
+              <p class="font-mono text-accent text-[10px] tracking-[0.8px] uppercase mb-3" id="ds-wf-card-label">01 / Research</p>
+              <p class="font-sans text-text text-[15px] leading-[1.65]" id="ds-wf-card-body">Best practices, references, and the inspirational tile. I collected what earned a place in the system before I drew a single component. Brand directions that didn't hold got killed early.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── 01 / Why agents made that obvious ─── -->
+    <div class="flex flex-col gap-8 md:gap-12">
+      <p class="font-mono text-[13px]">
+        <span class="text-accent">01 /</span>&nbsp;<span class="text-text">Why now</span>
+      </p>
+      <h2 class="font-sans font-bold text-text text-[24px] md:text-[32px] leading-[1.15] tracking-[-0.5px] max-w-[720px]">
+        The system was never optional.<br>Agents made that obvious.
+      </h2>
+
+      <div class="flex flex-col gap-6 font-sans text-text text-[16px] md:text-[17px] leading-[1.75] max-w-[680px]">
+        <p>I love this profession for the hard problems - the ones where complexity is real and people still have to live inside the decisions. Product companies feel it at scale: many squads, many surfaces, one brand that has to hold. Any digital product feels it too. Consistency, maintenance, and craft still break when every screen is a snowflake.</p>
+        <p>Without a system, handoff stays interpretation - every padding, every breakpoint, every “does this match?” Maintenance becomes chasing ghosts. UI turns into a snowflake. AI made shipping interface cheap. It did not make taste, brand, or governance free. That gap is personal for me. Craft is how users trust what they live in. I will not treat that as optional decoration.</p>
+        <p>With an agent-clear system, the opposite holds: one visual language, change once, compose inside contracts. Design can own the visual path in code - AI accelerates, humans sign off. What’s new is the pressure. Generation without rules multiplies inconsistency - fast, and without shame. An agentic design system is not more components. It’s a system written so agents follow instead of interpret - and so humans keep the checkpoints that matter. I already knew what a year of unclear costs.</p>
+      </div>
+
+      <div class="bg-surface border-l-2 border-accent flex flex-col gap-2 pl-6 pr-5 py-[18px] rounded-xl max-w-[680px]">
+        <p class="font-mono text-accent text-[10px] tracking-[0.8px] uppercase">Thesis</p>
+        <p class="font-sans text-text text-[15px] leading-[1.65]">Agents didn’t invent the need for a system. They made delaying one indefensible.</p>
+      </div>
+    </div>
+
+    <div class="h-px bg-border -mx-5 sm:-mx-10 lg:-mx-16 xl:-mx-40"></div>
+
+    <!-- ─── 02 / I've taken systems seriously before ─── -->
+    <div class="flex flex-col gap-8 md:gap-12">
+      <p class="font-mono text-[13px]">
+        <span class="text-accent">02 /</span>&nbsp;<span class="text-text">Context</span>
+      </p>
+      <h2 class="font-sans font-bold text-text text-[24px] md:text-[32px] leading-[1.15] tracking-[-0.5px] max-w-[720px]">
+        I’ve always built the system with the product.<br>The tools changed. That instinct didn’t.
+      </h2>
+
+      <div class="flex flex-col gap-6 font-sans text-text text-[16px] md:text-[17px] leading-[1.75] max-w-[680px]">
+        <p>This is why I care. I started as a graphic designer - studios, agencies, freelance, identities and visual systems under real constraints. That foundation never left. What pulled me into product was the question underneath the interface: how does this system actually work, why does it break, and what do the people using it really need. Design systems became the place where that question and my eye for craft meet.</p>
+        <p>At Documaster - the first company in this arc - I started on the marketing side through rebranding and guidelines, then designed a design system from scratch in Figma and worked with front-end on a living library the products could actually use. In the same season I was lead designer on a new product from the ground up for the private market - while the main product served Norway’s public sector, a Noark-bound world built for expert archivists. My job on the new one was the opposite pressure: take that kind of complexity and make it usable for casual people. The year-scale grind is what I mean when I say I know what a system costs.</p>
+        <p>At Omniva, about three and a half years ago, there was barely a product yet - an internal admin and a customer console for cloud infrastructure. Deadlines were ambitious. Responsive wasn’t optional: developers on desktop, people on the floor with tablets and phones looking at racks.</p>
+        <p>My first strategic call was to start with a system mindset. We didn’t have capacity to build a full, stable, responsive system from scratch. The team already sat on Tailwind. Together with front-end we chose Flowbite - design library and developer library, on the order of a thousand dollars for the team stack. Worth it for the value. I didn’t build that system from zero. I customized look and feel hard and wrote guidelines and documentation, because craft is how users trust what they live in. We’re designers - not only problem solvers.</p>
+        <p>That chapter wasn’t agentic. The tooling wasn’t there yet. It was the right call for then: buy a strong base, own the visual, move fast. Building the system alongside the product stayed the strategy. Only the tactic changed.</p>
+      </div>
+    </div>
+
+    <div class="h-px bg-border -mx-5 sm:-mx-10 lg:-mx-16 xl:-mx-40"></div>
+
+    <!-- ─── 03 / What agentic adds ─── -->
+    <div class="flex flex-col gap-8 md:gap-12">
+      <p class="font-mono text-[13px]">
+        <span class="text-accent">03 /</span>&nbsp;<span class="text-text">Agent-clear</span>
+      </p>
+      <h2 class="font-sans font-bold text-text text-[24px] md:text-[32px] leading-[1.15] tracking-[-0.5px] max-w-[720px]">
+        Components aren’t enough.<br>Agents need a place to land.
+      </h2>
+
+      <div class="flex flex-col gap-6 font-sans text-text text-[16px] md:text-[17px] leading-[1.75] max-w-[680px]">
+        <p>In an enterprise experiment around moving a design system toward generation, I learned something atomic libraries don’t teach you on day one - and it stayed with me.</p>
+        <p>Even with hard rules on spacing and padding, an agent still interprets if it doesn’t have the bigger picture - shells, floor plans, composition knowledge. Consistency fails not because tokens are wrong, but because the model is guessing the frame those tokens live in.</p>
+        <p>That shifted how I build for agents: not only atoms → organisms, but contracts - layout shells, nav and footer rules, metadata, MUST and NEVER - so generation has somewhere solid to land. I refuse to hand taste, brand, or the philosophy of the system to a model. AI can accelerate the mechanical layer. The checkpoints that make work feel human stay mine.</p>
+      </div>
+
+      <div class="w-full">
+        <img src="../../images/design-system/diagram-agent-clear.svg"
+             alt="Diagram comparing atomic library alone versus agent-clear system with shells and rules"
+             class="w-full h-auto rounded-2xl border border-border" />
+      </div>
+    </div>
+
+    <div class="h-px bg-border -mx-5 sm:-mx-10 lg:-mx-16 xl:-mx-40"></div>
+
+    <!-- ─── 04 / How I built DL_ ─── -->
+    <div class="flex flex-col gap-8 md:gap-12">
+      <p class="font-mono text-[13px]">
+        <span class="text-accent">04 /</span>&nbsp;<span class="text-text">Approach</span>
+      </p>
+      <h2 class="font-sans font-bold text-text text-[24px] md:text-[32px] leading-[1.15] tracking-[-0.5px] max-w-[720px]">
+        Brand before components.<br>Pipeline before the library.
+      </h2>
+
+      <div class="flex flex-col gap-6 font-sans text-text text-[16px] md:text-[17px] leading-[1.75] max-w-[680px]">
+        <p>The core build took roughly two to two and a half focused days. Design systems keep evolving for new products and needs - that is the point, not a gap in the work. The question underneath stayed simple: if agents can generate interface, what do I owe the people who have to live with what comes out?</p>
+        <p><span class="font-semibold">Brand first.</span> Light canvas. One accent. Two fonts only - Fira Code and Inter - and the pairing is intentional, not decorative. Fira carries the system voice: marks, metadata, the first line of a hero. Inter carries the human voice: product UI, body, the accented second line. Minimal. Symbolic. Machines are built by humans and serve humans - their nature is still machine. That contrast is the philosophy. I would not let AI invent how to approach it. Look and feel locked before components - including killing directions that didn’t earn their place. Tokens encode decisions later.</p>
+        <p><span class="font-semibold">Prove it small.</span> The button was the first proof that the approach works - end to end: Figma → tokens → code → Storybook → GitHub. Not the whole system. The first place the pipeline had to tell the truth. Then I scaled. Figma stays source of truth. Code syncs from Figma. I don’t reverse that.</p>
+        <p><span class="font-semibold">Agent-clear structure.</span> The repo is built so agents have somewhere to land: Figma variables (primitives → semantic), Style Dictionary into CSS, React + Tailwind components with metadata, Storybook stories, GitHub Actions and Pages, plus <span class="font-mono text-[14px]">AGENTS.md</span>, <span class="font-mono text-[14px]">CLAUDE.md</span>, and Cursor rules. Metadata and anti-patterns. Usage rules I refuse to outsource. AI accelerates. I govern.</p>
+        <p>Built on tools I already use - Figma Professional and Cursor. Incremental tooling cost is a slice of those seats, not a new stack. Days of focused work, not a six-month systems program.</p>
+      </div>
+
+      <div class="w-full">
+        <img src="../../images/design-system/diagram-architecture.svg?v=3"
+             alt="Architecture diagram: Figma source of truth through Style Dictionary to React, Storybook, and agents"
+             class="w-full h-auto rounded-2xl border border-border" />
+      </div>
+
+      <div class="bg-surface border-l-2 border-accent flex flex-col gap-2 pl-6 pr-5 py-[18px] rounded-xl max-w-[680px]">
+        <p class="font-mono text-accent text-[10px] tracking-[1px] uppercase">What I refuse to let AI decide</p>
+        <p class="font-sans text-text text-[15px] leading-[1.65]">Visual identity and references. The type philosophy and hero split. One accent and one primary action per viewport. Figma as source of truth. Tooling exclusions as judgment. Open decisions stay open until I close them.</p>
+      </div>
+    </div>
+
+    <div class="h-px bg-border -mx-5 sm:-mx-10 lg:-mx-16 xl:-mx-40"></div>
+
+    <!-- ─── 05 / Evidence ─── -->
+    <div class="flex flex-col gap-8 md:gap-12">
+      <p class="font-mono text-[13px]">
+        <span class="text-accent">05 /</span>&nbsp;<span class="text-text">Evidence</span>
+      </p>
+      <h2 class="font-sans font-bold text-text text-[24px] md:text-[32px] leading-[1.15] tracking-[-0.5px]">
+        Proof of rigor - not the center of the story.
+      </h2>
+      <p class="font-sans text-text text-[16px] md:text-[17px] leading-[1.75] max-w-[680px]">
+        Storybook, the style tile, Figma variables, and the GitHub repo. A few inspectable artifacts beat a process scrapbook.
+      </p>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 items-stretch">
+        <div class="flex flex-col min-w-0">
+          <div class="w-full aspect-video rounded-2xl border border-border bg-surface overflow-hidden">
+            <img src="../../images/design-system/storybook-overview.png"
+                 alt="DL_ Design System Storybook - Foundations Colors overview"
+                 class="w-full h-full object-cover object-top" />
+          </div>
+          <p class="font-mono text-text text-[11px] mt-3">Storybook · Foundations / Colors</p>
+        </div>
+        <div class="flex flex-col min-w-0">
+          <div class="w-full aspect-video rounded-2xl border border-border bg-surface overflow-hidden">
+            <img src="../../images/design-system/figma-inspiration-tile.png"
+                 alt="DL_ Figma style tile - brand references, palette, type, and component samples"
+                 class="w-full h-full object-cover object-center" />
+          </div>
+          <p class="font-mono text-text text-[11px] mt-3">Figma · Style tile / inspirational references</p>
+        </div>
+        <div class="flex flex-col min-w-0">
+          <div class="w-full aspect-video rounded-2xl border border-border bg-surface overflow-hidden">
+            <img src="../../images/design-system/figma-tokens.png"
+                 alt="Figma variables - semantic color tokens aliased to primitives"
+                 class="w-full h-full object-cover object-top" />
+          </div>
+          <p class="font-mono text-text text-[11px] mt-3">Figma · Variables / semantic → primitive</p>
+        </div>
+        <div class="flex flex-col min-w-0">
+          <div class="w-full aspect-video rounded-2xl border border-border bg-surface overflow-hidden">
+            <img src="../../images/design-system/github-pr.png"
+                 alt="GitHub repository dl-design-system - tokens, Storybook, AGENTS.md, workflows"
+                 class="w-full h-full object-cover object-top" />
+          </div>
+          <p class="font-mono text-text text-[11px] mt-3">GitHub · repo structure / agent files</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="h-px bg-border -mx-5 sm:-mx-10 lg:-mx-16 xl:-mx-40"></div>
+
+    <!-- ─── 06 / Outcomes ─── -->
+    <div class="flex flex-col gap-8 md:gap-12">
+      <p class="font-mono text-[13px]">
+        <span class="text-accent">06 /</span>&nbsp;<span class="text-text">Outcomes</span>
+      </p>
+      <h2 class="font-sans font-bold text-text text-[24px] md:text-[32px] leading-[1.15] tracking-[-0.5px]">
+        What stayed. What this unlocks.
+      </h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 border border-border rounded-2xl overflow-hidden">
+        <div class="flex flex-col gap-[7px] p-7 border-b md:border-b-0 md:border-r border-border">
+          <p class="font-sans font-bold text-text text-[15px] leading-[1.6]">What stayed</p>
+          <p class="font-sans text-text text-[13px] leading-[1.6]">Systems first. Craft. Prove the approach small, then scale. Figma as source of truth. AI accelerates - I govern. A system in design only isn’t enough; the build path has to run on it.</p>
+        </div>
+        <div class="flex flex-col gap-[7px] p-7">
+          <p class="font-sans font-bold text-text text-[15px] leading-[1.6]">What I learned</p>
+          <p class="font-sans text-text text-[13px] leading-[1.6]">You can make an existing design system agent-clear in days to a week - not a six-month rewrite. Brand, rules, shells, and a proven pipeline turn AI into acceleration with higher craft, not drift. Faster builds. Clearer handoff. Generation that lands inside contracts. The system can grow for new products; that is what a design system is for.</p>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-6 font-sans text-text text-[16px] md:text-[17px] leading-[1.75] max-w-[680px]">
+        <p>Here is the part that still fires me up. An agentic workflow does not steal the craft from designers. It finally lets us own the final craft. Work moves faster. Quality goes up - not because the model has taste, but because we can realize an idea quickly, test it, cut what doesn’t hold, and ship the version that does.</p>
+        <p>What stays with us is the judgment: the right decisions, the direction things should go, the checkpoints that make the work feel human. If someone says AI built this: no. I designed and governed a system. AI compressed the mechanical layer. I already knew what unclear costs. I still love this work enough to own the hard parts - and to refuse a future where generation without craft is the default.</p>
+      </div>
+    </div>
+
+    <div class="h-px bg-border -mx-5 sm:-mx-10 lg:-mx-16 xl:-mx-40"></div>
+
+    <!-- ─── 07 / Live demo (moment of truth) ─── -->
+    <div class="flex flex-col gap-8 md:gap-12">
+      <p class="font-mono text-[13px]">
+        <span class="text-accent">07 /</span>&nbsp;<span class="text-text">Live demo</span>
+      </p>
+      <h2 class="font-sans font-bold text-text text-[24px] md:text-[32px] leading-[1.15] tracking-[-0.5px]">
+        Moment of truth.
+      </h2>
+      <div class="flex flex-col gap-4 font-sans text-text text-[16px] md:text-[17px] leading-[1.75] max-w-[680px]">
+        <p>The button proved the approach. This proves the system under generation. One prompt. The agent builds against DL_. Build time may be sped up in the recording - the run is real.</p>
+        <p>Then inspection: screenshots that show the evidence - brand, tokens, shells, MUST / NEVER - not a pretty frame alone.</p>
+      </div>
+
+      <!-- Prompt disclosure (same string as in the recording) -->
+      <div class="w-full max-w-[680px] border border-border rounded-2xl overflow-hidden">
+        <div class="flex items-center justify-between gap-4 px-5 py-3 border-b border-border bg-surface">
+          <p class="font-mono text-text text-[11px] tracking-[0.6px] uppercase">The prompt</p>
+          <p class="font-mono text-text text-[11px]">Same string as in the recording</p>
+        </div>
+        <pre class="font-mono text-text text-[13px] leading-[1.65] px-5 py-5 whitespace-pre-wrap break-words">Using the DL_ design system in this repo (follow AGENTS.md / CLAUDE.md), build a Northline landing page. Northline is a calm ops console for small infrastructure teams. Do not invent a new visual language.
+
+Include: system Nav and Footer; a two-line hero ("Ops noise is not a strategy." / "Northline keeps the signal.") with short support copy and primary + outline CTAs; an early-access band; three small text-only cards (no images). Prefer existing components.
+
+Nav content (do not keep portfolio labels): mark Northline; links Capabilities, Early access, Contact; trailing outline button Request access → #early-access. If Nav props cannot set these, compose an equivalent header with tokens + Button - same visual language.
+
+One primary Button on the entire page (hero only). All other CTAs, including the early-access band, must be outline or ghost.</pre>
+      </div>
+
+      <!-- Video -->
+      <div class="w-full">
+        <div class="w-full rounded-2xl overflow-hidden border border-border bg-surface">
+          <video
+            class="w-full aspect-video object-contain bg-black"
+            controls
+            playsinline
+            preload="metadata"
+            poster="../../images/design-system/video-poster.png">
+            <source src="../../images/design-system/one-prompt-demo.mp4" type="video/mp4" />
+          </video>
+        </div>
+        <p class="font-mono text-text text-[11px] mt-3">Screen recording · paste prompt → build (sped up if needed) → result</p>
+      </div>
+
+      <!-- Inspect evidence placeholders -->
+      <div class="flex flex-col gap-10 md:gap-12">
+        <p class="font-mono text-text text-[13px]">Inspect · evidence the system held</p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-10 items-start">
+          <div class="flex flex-col gap-4 min-w-0">
+            <div class="w-full rounded-2xl border border-border bg-surface overflow-hidden">
+              <img src="../../images/design-system/inspect-01.png"
+                   alt="Inspect still - generated Northline hero following DL_ brand contracts"
+                   class="w-full h-auto block" />
+            </div>
+            <p class="font-sans text-text text-[15px] md:text-[16px] leading-[1.7]">
+              What this shows: the generated surface follows the brand contracts - Fira for the system line of the hero, Inter + accent for the human line, one terracotta moment, hierarchy by size and weight.
+            </p>
+          </div>
+          <div class="flex flex-col gap-4 min-w-0">
+            <div class="w-full rounded-2xl border border-border bg-surface overflow-hidden">
+              <img src="../../images/design-system/inspect-02.png"
+                   alt="Inspect still - DevTools on Northline capability card using DL_ tokens rounded-card, border-border, bg-bg, p-stack-md"
+                   class="w-full h-auto block" />
+            </div>
+            <p class="font-sans text-text text-[15px] md:text-[16px] leading-[1.7]">
+              What this shows: inspection under the hood - shells, components, or token names that prove the agent landed inside the system instead of inventing a one-off UI.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="h-px bg-[rgba(0,0,0,0.1)] w-full"></div>
+
+    <div class="flex items-center min-h-[100px] py-[40px]">
+      <div class="flex flex-col gap-[6px]">
+        <p class="font-mono text-text text-[12px]">Next project</p>
+        <a href="/work/omniva/"
+           class="font-sans font-semibold text-text text-[20px] hover:text-accent transition-colors duration-300">
+          Omniva · AI Infrastructure →
+        </a>
+      </div>
+    </div>
+
+  </div>
+
+  <footer class="bg-white border-t border-border">
+    <div class="max-w-[1440px] mx-auto flex h-[80px] items-center justify-between
+                px-5 sm:px-10 lg:px-16 xl:px-40">
+      <span class="font-mono font-medium text-text text-[14px] tracking-[0.56px]">DL_ · 2026</span>
+      <span class="font-sans text-text text-[13px]">I simplify complexity for people.</span>
+    </div>
+  </footer>
+
+  <script src="../../js/main.js"></script>
+  <script>
+    (function () {
+      var rail = document.getElementById('ds-wf-rail');
+      if (!rail) return;
+
+      var nodes = Array.prototype.slice.call(rail.querySelectorAll('.hiw-node'));
+      var labels = Array.prototype.slice.call(rail.querySelectorAll('.hiw-node-label'));
+      var cardOuter = document.getElementById('ds-wf-card-outer');
+      var cardFrame = document.getElementById('ds-wf-card-frame');
+      var cardInner = document.getElementById('ds-wf-card-inner');
+      var cardLabel = document.getElementById('ds-wf-card-label');
+      var cardBody = document.getElementById('ds-wf-card-body');
+      var cardPointer = document.getElementById('ds-wf-card-pointer');
+
+      var panels = [
+        {
+          label: '01 / Research',
+          body: "Best practices, references, and the inspirational tile. I collected what earned a place in the system before I drew a single component. Brand directions that didn't hold got killed early."
+        },
+        {
+          label: '02 / Brand first',
+          body: "Fira for the system line of a hero; Inter + accent for the human line. One accent. Look and feel locked before components - tokens encode those decisions later."
+        },
+        {
+          label: '03 / Prove small',
+          body: "Button end to end: Figma → tokens → code → Storybook → GitHub. First proof the pipeline tells the truth. Then scale. Figma stays source of truth."
+        },
+        {
+          label: '04 / Agent-clear',
+          body: "Shells, metadata, MUST and NEVER, plus AGENTS.md and Cursor rules so generation has somewhere solid to land. AI accelerates. I govern."
+        },
+        {
+          label: '05 / Verify',
+          body: "Storybook as the living proof surface. Drift audit and cleanup. Reviewed PRs. Human sign-off stays mine - generation without verification is just faster inconsistency."
+        }
+      ];
+
+      var activeIndex = 0;
+      var swapTimer = null;
+
+      function reducedMotion() {
+        return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      }
+
+      function glowFor(btn) {
+        return btn.parentElement ? btn.parentElement.querySelector('.hiw-node-glow') : null;
+      }
+
+      function updateNodesUI(nextIndex) {
+        nodes.forEach(function (btn, idx) {
+          var glow = glowFor(btn);
+          var label = labels[idx];
+          if (idx === nextIndex) {
+            btn.classList.remove('hiw-node-inactive');
+            btn.classList.add('hiw-node-active');
+            btn.setAttribute('aria-pressed', 'true');
+            if (glow) glow.classList.add('node-glow-active');
+            label.classList.remove('font-normal', 'text-[#888]');
+            label.classList.add('font-semibold', 'text-text');
+          } else {
+            btn.classList.remove('hiw-node-active');
+            btn.classList.add('hiw-node-inactive');
+            btn.setAttribute('aria-pressed', 'false');
+            if (glow) glow.classList.remove('node-glow-active');
+            label.classList.remove('font-semibold', 'text-text');
+            label.classList.add('font-normal', 'text-[#888]');
+          }
+        });
+      }
+
+      function updatePointer(index) {
+        var btn = nodes[index];
+        if (!btn || !cardOuter || !cardPointer) return;
+        var btnRect = btn.getBoundingClientRect();
+        var outerRect = cardOuter.getBoundingClientRect();
+        var centerX = (btnRect.left + btnRect.width / 2) - outerRect.left;
+        cardPointer.style.left = (centerX - 6) + 'px';
+      }
+
+      function swapCard(index) {
+        var data = panels[index];
+
+        if (reducedMotion()) {
+          cardLabel.textContent = data.label;
+          cardBody.textContent = data.body;
+          return;
+        }
+
+        if (swapTimer) window.clearTimeout(swapTimer);
+
+        var startHeight = cardFrame.getBoundingClientRect().height;
+        cardFrame.style.height = startHeight + 'px';
+        void cardFrame.offsetHeight;
+        cardInner.style.opacity = '0';
+
+        swapTimer = window.setTimeout(function () {
+          cardLabel.textContent = data.label;
+          cardBody.textContent = data.body;
+
+          cardFrame.style.height = 'auto';
+          var endHeight = cardFrame.getBoundingClientRect().height;
+          cardFrame.style.height = startHeight + 'px';
+          void cardFrame.offsetHeight;
+          cardFrame.style.height = endHeight + 'px';
+          cardInner.style.opacity = '1';
+
+          cardFrame.addEventListener('transitionend', function onEnd(e) {
+            if (e.propertyName === 'height') {
+              cardFrame.style.height = 'auto';
+              cardFrame.removeEventListener('transitionend', onEnd);
+            }
+          });
+        }, 200);
+      }
+
+      function activate(index) {
+        if (index === activeIndex) return;
+        activeIndex = index;
+        updateNodesUI(index);
+        updatePointer(index);
+        swapCard(index);
+      }
+
+      nodes.forEach(function (btn, idx) {
+        btn.addEventListener('click', function () { activate(idx); });
+      });
+
+      window.addEventListener('resize', function () { updatePointer(activeIndex); });
+      window.addEventListener('load', function () { updatePointer(activeIndex); });
+      updatePointer(activeIndex);
+    })();
+  </script>
+</body>
+</html>

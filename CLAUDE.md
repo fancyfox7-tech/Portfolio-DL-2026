@@ -255,15 +255,16 @@ Sections in order:
 
 ## What Not To Do
 
-- No hardcoded hex values in JSX or Tailwind classes — use CSS variables
-- No inline styles — Tailwind classes only
-- No secondary text colors — all text is `#111111`, hierarchy via size/weight
+- No hardcoded hex values in JSX or Tailwind classes - use CSS variables
+- No inline styles - Tailwind classes only
+- No secondary text colors - all text is `#111111`, hierarchy via size/weight
 - No italic type
+- No em dashes (—) or en dashes (–) anywhere in portfolio copy. Use a spaced hyphen (` - `), a colon, or rewrite the sentence.
 - No drop shadows
-- No square or rounded-rectangle buttons — pills only
-- No other fonts — Fira Code and Inter only
-- No decorative use of terracotta — it is punctuation, not decoration
-- No lorem ipsum — use real placeholder text from `cases.js`
+- No square or rounded-rectangle buttons - pills only
+- No other fonts - Fira Code and Inter only
+- No decorative use of terracotta - it is punctuation, not decoration
+- No lorem ipsum - use real placeholder text from `cases.js`
 - Do not rewrite the About copy without explicit instruction
 
 ---
