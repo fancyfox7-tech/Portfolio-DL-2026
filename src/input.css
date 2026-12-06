@@ -8,6 +8,12 @@
   --color-accent:  #A63D1F;
   --color-border:  rgba(0, 0, 0, 0.1);
   --color-surface: #F5F5F5;
+  /* Homepage hero. Reuse --color-accent / --color-surface / --color-text where they match. */
+  --color-hero-ink: #2B2B2B;
+  --color-hero-body: #333333;
+  --color-hero-button: #2F2B29;
+  --color-open: #3D6951;
+  --home-header-block: 5rem;
 
   --font-mono: 'Fira Code', monospace;
   --font-sans: 'Inter', sans-serif;
@@ -552,4 +558,340 @@ img {
   .hiw-node { transition: none; }
   .hiw-node-inactive:hover { transform: none; }
   .hiw-node-label, .hiw-card-body-fade, .hiw-card-frame, .hiw-card-pointer { transition: none; }
+}
+
+/* ── Homepage header + hero ──
+   Brackets hang in the margin (like punctuation) so the intro text,
+   headline, body, and logo share one left edge. */
+
+.home-nav-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: var(--home-header-block);
+}
+
+.home-logo {
+  flex: 0 0 auto;
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 0.9375rem;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  color: var(--color-text);
+}
+
+.home-nav-links {
+  display: none;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  align-items: center;
+  gap: clamp(1rem, 0.4rem + 1.6vw, 2rem);
+}
+
+.home-nav-links a {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: clamp(0.8125rem, 0.72rem + 0.35vw, 0.9375rem);
+  line-height: 1;
+  color: var(--color-text);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.home-nav-links a[aria-current="page"] {
+  color: var(--color-accent);
+  font-weight: 500;
+}
+
+.home-nav-links a:hover {
+  color: var(--color-accent);
+}
+
+.home-nav-tools {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 1.25rem;
+  flex: 0 0 auto;
+}
+
+.home-status,
+.home-cv {
+  display: none;
+}
+
+.home-status {
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: 0.8125rem;
+  line-height: 1;
+  color: var(--color-open);
+  white-space: nowrap;
+}
+
+.home-status-dot {
+  width: 0.4375rem;
+  height: 0.4375rem;
+  border-radius: 999px;
+  background: var(--color-open);
+  flex: 0 0 auto;
+}
+
+.home-cv,
+.hero-cta {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 0.9375rem;
+  line-height: 1.2;
+  border-radius: 999px;
+  text-decoration: none;
+}
+
+.home-cv {
+  align-items: center;
+  justify-content: center;
+  padding: 0.625rem 1.125rem;
+  border: 1px solid var(--color-text);
+  color: var(--color-text);
+  background: transparent;
+  white-space: nowrap;
+}
+
+.home-cv:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.home-menu-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-inline-end: -0.5rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-text);
+}
+
+.home-nav-links a:focus-visible,
+.home-cv:focus-visible,
+.hero-cta:focus-visible,
+.home-menu-btn:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+@media (min-width: 640px) {
+  .home-nav-links,
+  .home-status,
+  .home-cv {
+    display: flex;
+  }
+
+  .home-menu-btn {
+    display: none;
+  }
+}
+
+/* True center once logo, links, and tools can share the bar without colliding. */
+@media (min-width: 1152px) {
+  .home-nav-bar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    column-gap: 1.5rem;
+  }
+
+  .home-nav-links {
+    justify-self: center;
+  }
+
+  .home-nav-tools {
+    justify-self: end;
+  }
+}
+
+.home-hero {
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  /* Bracket block sits close under the header, attached to the logo area. */
+  padding-block: 2.25rem 4rem;
+}
+
+.home-hero-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+}
+
+.hero-intro {
+  --bracket-pad: 1.125rem; /* 18px, same gap both sides */
+  --bracket-tick: 0.75rem;
+  position: relative;
+  box-sizing: border-box;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0;
+  padding: 1rem var(--bracket-pad);
+  color: var(--color-text);
+}
+
+.hero-intro::before,
+.hero-intro::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  width: calc(var(--bracket-tick) + 2px);
+  border-block: 2px solid currentColor;
+  pointer-events: none;
+}
+
+.hero-intro::before {
+  inset-inline-start: 0;
+  border-inline-start: 2px solid currentColor;
+}
+
+.hero-intro::after {
+  inset-inline-end: 0;
+  border-inline-end: 2px solid currentColor;
+}
+
+.hero-intro-copy {
+  width: 22ch;
+  max-width: 100%;
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: 0.875rem;
+  line-height: 1.35;
+  text-wrap: pretty;
+}
+
+.hero-intro-copy p {
+  margin: 0;
+}
+
+.hero-intro-copy p + p {
+  margin-block-start: 1.35em;
+}
+
+.hero-title {
+  --hero-lead: clamp(1.25rem, 6.7vw, 1.625rem); /* ~24–26px, one line at 390 */
+  --hero-accent-ratio: 1.18;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin: 0;
+  margin-block-start: clamp(3rem, 2rem + 4vw, 5.5rem);
+  max-width: 100%;
+}
+
+.hero-title-lead,
+.hero-title-accent {
+  display: block;
+  max-width: 100%;
+  margin: 0;
+  line-height: 1.05;
+}
+
+.hero-title-lead {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: var(--hero-lead);
+  color: var(--color-hero-ink);
+  white-space: nowrap;
+}
+
+.hero-title-accent {
+  font-family: var(--font-sans);
+  font-weight: 800;
+  font-size: calc(var(--hero-lead) * var(--hero-accent-ratio));
+  letter-spacing: -0.03em;
+  line-height: 1;
+  color: var(--color-accent);
+  white-space: nowrap;
+}
+
+.hero-dek {
+  margin: 0.75rem 0 0;
+  max-width: 34em;
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 1.125rem;
+  line-height: 1.55;
+  color: var(--color-hero-body);
+  text-wrap: pretty;
+}
+
+.hero-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  margin-block-start: 2rem;
+  padding: 0.625rem 1.375rem;
+  border: 1px solid transparent;
+  background: var(--color-hero-button);
+  color: #fff;
+}
+
+.hero-cta:hover {
+  background: var(--color-accent);
+}
+
+@media (max-width: 639px) {
+  /* Symmetric frame: strokes on the content edges, equal inset, no hang. */
+  .hero-intro {
+    width: 100%;
+    max-width: none;
+  }
+
+  .hero-intro-copy {
+    width: auto;
+  }
+
+  .hero-cta {
+    width: 100%;
+    min-height: 3.25rem;
+    padding-block: 0.875rem;
+  }
+}
+
+@media (min-width: 640px) {
+  .hero-title {
+    /* ~36px at 1280, held between 34 and 40. */
+    --hero-lead: clamp(2.125rem, 2.8125vw, 2.5rem);
+  }
+
+  .hero-dek {
+    font-size: 1.125rem;
+  }
+}
+
+@media (forced-colors: active) {
+  .hero-intro::before,
+  .hero-intro::after {
+    border-color: CanvasText;
+  }
+
+  .hero-cta {
+    background: ButtonText;
+    color: ButtonFace;
+    border: 1px solid ButtonText;
+  }
+
+  .home-cv {
+    border-color: ButtonText;
+  }
+
+  .home-status-dot {
+    background: CanvasText;
+  }
 }

@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="text-scale" content="scale" />
   <title>DL_ - Desi Lazova, Lead Product Designer</title>
 
   <meta property="og:type" content="website" />
@@ -28,86 +29,66 @@
   <div class="body-grad-cool pointer-events-none"></div>
 
   <!-- ─── Nav ─── -->
-  <nav class="sticky top-0 z-50 bg-[rgba(255,255,255,0.92)] border-b border-border backdrop-blur-sm">
-    <div class="max-w-[1440px] mx-auto flex h-[70px] items-center justify-between px-5 sm:px-10 lg:px-16 xl:px-40">
-      <span class="font-mono font-medium text-text text-[15px] tracking-[0.6px]">[DL_]</span>
-      <div class="hidden sm:flex items-center gap-6 md:gap-8 font-mono text-text text-[13px]">
-        <a href="#work"       class="hover:text-accent transition-colors duration-300">Work</a>
-        <a href="#how-i-work" class="hidden md:inline hover:text-accent transition-colors duration-300">Process</a>
-        <a href="#about"      class="hover:text-accent transition-colors duration-300">About</a>
-        <a href="#articles"   class="hover:text-accent transition-colors duration-300">Articles</a>
-        <a href="#contact"    class="hover:text-accent transition-colors duration-300">Contact</a>
-      </div>
-      <div class="flex items-center gap-3">
-        <span class="hidden sm:inline-flex items-center gap-[6px] text-green-700 font-mono text-[11px]">
-          <span class="relative flex h-[6px] w-[6px]">
-            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
-            <span class="relative inline-flex h-[6px] w-[6px] rounded-full bg-green-500"></span>
-          </span>
-          Open to Work
-        </span>
-        <a href="https://drive.google.com/file/d/1Lrd29HA8x3k8HecteKIjumz_Zhy9QayS/view?usp=sharing"
-           target="_blank" rel="noopener noreferrer"
-           class="cv-trigger hidden sm:inline-block border border-text font-mono text-text text-xs px-4 py-[7px] rounded-full hover:border-accent hover:text-accent transition-colors duration-300">
-          Download CV
-        </a>
-        <button id="mobile-menu-btn"
-                class="sm:hidden flex items-center justify-center w-9 h-9 shrink-0 -mr-1"
-                aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-menu">
-          <span class="hamburger"><span></span></span>
-        </button>
-      </div>
-    </div>
-
-    <!-- Mobile menu -->
-    <div id="mobile-menu"
-         class="sm:hidden hidden flex-col border-t border-border bg-[rgba(255,255,255,0.98)] backdrop-blur-sm px-5 absolute top-full left-0 right-0">
-      <a href="#work"       class="font-mono text-text text-sm py-[14px] border-b border-border hover:text-accent transition-colors duration-300">Work</a>
-      <a href="#how-i-work" class="font-mono text-text text-sm py-[14px] border-b border-border hover:text-accent transition-colors duration-300">Process</a>
-      <a href="#about"      class="font-mono text-text text-sm py-[14px] border-b border-border hover:text-accent transition-colors duration-300">About</a>
-      <a href="#articles"   class="font-mono text-text text-sm py-[14px] border-b border-border hover:text-accent transition-colors duration-300">Articles</a>
-      <a href="#contact"    class="font-mono text-text text-sm py-[14px] hover:text-accent transition-colors duration-300">Contact</a>
-    </div>
-  </nav>
-
-  <!-- ─── Hero ─── -->
-  <section id="hero" class="relative overflow-hidden border-b border-border">
-    <div class="dot-grid absolute inset-0 pointer-events-none z-0"></div>
-    <div class="hero-grad-warm"></div>
-    <div class="hero-grad-cool"></div>
-    <div class="max-w-[1440px] mx-auto relative z-10
-                min-h-[calc(100dvh_-_70px)]
-                flex flex-col justify-center
-                gap-[clamp(1.25rem,1rem_+_1vw,1.5rem)]
-                px-5 sm:px-10 lg:px-16 xl:px-40
-                py-12 sm:py-16">
-
-      <p class="font-mono text-text text-[clamp(0.8125rem,0.75rem_+_0.3vw,1rem)] tracking-[0.64px]">Hi, I'm Desi. Product designer with 10 years in product, after nearly a decade in brand and visual design.</p>
-
-      <div class="flex flex-col">
-        <p class="font-mono font-[450] text-text
-                  text-[clamp(2rem,1.1rem_+_3.8vw,4rem)]
-                  leading-[1.05] tracking-tight">
-          I simplify complexity
-        </p>
-        <div class="highlight-line font-sans text-[clamp(2.5rem,1.6rem_+_3.9vw,4.5rem)] leading-none tracking-tight">
-          <span class="highlight-ghost" aria-hidden="true">for people.</span>
-          <span class="highlight-visible">
-            <span class="highlight" id="typeTarget"></span><span class="cursor"></span>
-          </span>
+  <header class="home-header">
+    <nav class="sticky top-0 z-50 bg-white border-b border-border" aria-label="Primary">
+      <div class="home-nav-bar max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16 xl:px-40">
+        <span class="home-logo">[DL_]</span>
+        <ul class="home-nav-links">
+          <li><a href="#work" aria-current="page">Work</a></li>
+          <li><a href="#how-i-work">Process</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#articles">Articles</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="home-nav-tools">
+          <p class="home-status">
+            <span class="home-status-dot" aria-hidden="true"></span>
+            Open to Work
+          </p>
+          <a href="https://drive.google.com/file/d/1Lrd29HA8x3k8HecteKIjumz_Zhy9QayS/view?usp=sharing"
+             target="_blank" rel="noopener noreferrer"
+             class="home-cv cv-trigger">
+            Download CV
+          </a>
+          <button id="mobile-menu-btn"
+                  class="home-menu-btn"
+                  type="button"
+                  aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-menu">
+            <span class="hamburger"><span></span></span>
+          </button>
         </div>
       </div>
 
-      <p class="font-sans text-text text-base leading-[1.7] max-w-[600px]">I design for moments where complexity becomes overwhelming, and make it feel human.</p>
+      <!-- Mobile menu -->
+      <div id="mobile-menu"
+           class="sm:hidden hidden flex-col border-t border-border bg-[rgba(255,255,255,0.98)] backdrop-blur-sm px-6 absolute top-full left-0 right-0">
+        <a href="#work" aria-current="page" class="font-mono text-accent font-medium text-sm py-[14px] border-b border-border">Work</a>
+        <a href="#how-i-work" class="font-mono text-text text-sm py-[14px] border-b border-border hover:text-accent transition-colors duration-300">Process</a>
+        <a href="#about"      class="font-mono text-text text-sm py-[14px] border-b border-border hover:text-accent transition-colors duration-300">About</a>
+        <a href="#articles"   class="font-mono text-text text-sm py-[14px] border-b border-border hover:text-accent transition-colors duration-300">Articles</a>
+        <a href="#contact"    class="font-mono text-text text-sm py-[14px] hover:text-accent transition-colors duration-300">Contact</a>
+      </div>
+    </nav>
+  </header>
 
-      <div class="flex flex-col sm:flex-row sm:items-center gap-4">
-        <a href="#work"
-           class="w-full sm:w-auto inline-flex items-center justify-center gap-2 text-center bg-text text-white font-mono font-medium text-sm px-6 py-3 rounded-full hover:bg-accent transition-colors duration-300">
-          View work <span aria-hidden="true">↓</span>
-        </a>
-  
+  <!-- ─── Hero ─── -->
+  <section id="hero" class="home-hero">
+    <div class="home-hero-inner max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16 xl:px-40">
+      <div class="hero-intro">
+        <div class="hero-intro-copy">
+          <p>Hi, I'm Desi.</p>
+          <p>Product designer with 10 years in product, after nearly a decade in brand and visual design.</p>
+        </div>
       </div>
 
+      <h1 class="hero-title">
+        <span class="hero-title-lead">I simplify complexity</span>
+        <span class="hero-title-accent">for people.</span>
+      </h1>
+
+      <p class="hero-dek">I design for moments where complexity becomes overwhelming, and make it feel human.</p>
+
+      <a href="#work" class="hero-cta">View work</a>
     </div>
   </section>
 
