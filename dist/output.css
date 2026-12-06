@@ -2215,6 +2215,77 @@ img {
   border-color: transparent;
 }
 
+/* ── Bracket frame ──
+   Decorative [ ] around any block. Arms are pseudo-elements so the
+   brackets stay out of the accessibility tree and the copy stays real text.
+   Set a width on the block (or use .bracket-block--eyebrow) when the
+   content should wrap; otherwise the frame hugs its content. */
+
+.bracket-block {
+  --bracket-arm: 10px;
+  --bracket-stroke: 1px;
+  --bracket-pad-inline: 0.8rem;
+  --bracket-pad-block: 0.45rem;
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: -moz-fit-content;
+  width: fit-content;
+  max-width: 100%;
+  min-width: 0;
+  padding-block: var(--bracket-pad-block);
+  padding-inline: calc(var(--bracket-arm) + var(--bracket-pad-inline));
+  color: currentColor;
+}
+
+.bracket-block::before,
+.bracket-block::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  width: var(--bracket-arm);
+  border-block: var(--bracket-stroke) solid currentColor;
+  pointer-events: none;
+}
+
+.bracket-block::before {
+  inset-inline-start: 0;
+  border-inline-start: var(--bracket-stroke) solid currentColor;
+}
+
+.bracket-block::after {
+  inset-inline-end: 0;
+  border-inline-end: var(--bracket-stroke) solid currentColor;
+}
+
+/* Hero eyebrow measure. Width fits "nearly a decade in" (18 glyphs, plus
+   the 0.64px tracking on that line) and wraps before the 21st glyph,
+   which is the mockup's line break. Tracking is a fixed px add-on, so it
+   is added beside ch rather than baked into the character count. */
+
+.bracket-block--eyebrow {
+  --eyebrow-chars: 18;
+  --eyebrow-tracking: 0.64px;
+  line-height: 1.45;
+  width: min(
+    100%,
+    calc(
+      var(--eyebrow-chars) * 1ch
+      + (var(--eyebrow-chars) - 1) * var(--eyebrow-tracking)
+      + 3px
+      + 2 * (var(--bracket-arm) + var(--bracket-pad-inline))
+    )
+  );
+  /* A little more air than the hero's shared gap, matching the mockup. */
+  margin-bottom: 0.65rem;
+}
+
+.bracket-block--eyebrow > p + p {
+  margin-top: 0.8em;
+}
+
 /* ── Dot grid — hero section ── */
 
 .dot-grid {
