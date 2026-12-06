@@ -30,7 +30,7 @@
 
   <!-- ─── Nav ─── -->
   <header class="home-header">
-    <nav class="sticky top-0 z-50 bg-white border-b border-border" aria-label="Primary">
+    <nav class="sticky top-0 z-50 bg-[rgba(255,255,255,0.92)] border-b border-border backdrop-blur-sm" aria-label="Primary">
       <div class="home-nav-bar max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16 xl:px-40">
         <span class="home-logo">[DL_]</span>
         <ul class="home-nav-links">
@@ -72,8 +72,11 @@
   </header>
 
   <!-- ─── Hero ─── -->
-  <section id="hero" class="home-hero">
-    <div class="home-hero-inner max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16 xl:px-40">
+  <section id="hero" class="home-hero relative overflow-hidden border-b border-border">
+    <div class="dot-grid absolute inset-0 pointer-events-none z-0"></div>
+    <div class="hero-grad-warm"></div>
+    <div class="hero-grad-cool"></div>
+    <div class="home-hero-inner relative z-10 max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16 xl:px-40">
       <div class="hero-intro">
         <div class="hero-intro-copy">
           <p>Hi, I'm Desi.</p>
