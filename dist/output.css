@@ -3043,7 +3043,8 @@ img {
 .home-hero {
   background: var(--color-surface);
   border-bottom: 1px solid var(--color-border);
-  padding-block: 3rem 4rem;
+  /* Bracket block sits close under the header, attached to the logo area. */
+  padding-block: 2.25rem 4rem;
 }
 
 .home-hero-inner {
@@ -3054,15 +3055,16 @@ img {
 }
 
 .hero-intro {
-  --bracket-pad: 1.25rem;
+  --bracket-pad: 1.125rem;
+  /* 18px, same gap both sides */
   --bracket-tick: 0.75rem;
   position: relative;
   box-sizing: border-box;
-  width: -moz-max-content;
-  width: max-content;
-  max-width: calc(100% + var(--bracket-pad));
-  margin-inline-start: calc(-1 * var(--bracket-pad));
-  padding: 1.25rem var(--bracket-pad);
+  width: -moz-fit-content;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0;
+  padding: 1rem var(--bracket-pad);
   color: var(--color-text);
 }
 
@@ -3087,12 +3089,12 @@ img {
 }
 
 .hero-intro-copy {
-  width: 36ch;
+  width: 22ch;
   max-width: 100%;
   font-family: var(--font-mono);
   font-weight: 400;
-  font-size: clamp(0.875rem, 0.8rem + 0.25vw, 0.9375rem);
-  line-height: 1.4;
+  font-size: 0.875rem;
+  line-height: 1.35;
   text-wrap: pretty;
 }
 
@@ -3101,15 +3103,18 @@ img {
 }
 
 .hero-intro-copy p + p {
-  margin-block-start: 1.4em;
+  margin-block-start: 1.35em;
 }
 
 .hero-title {
+  --hero-lead: clamp(1.25rem, 6.7vw, 1.625rem);
+  /* ~24–26px, one line at 390 */
+  --hero-accent-ratio: 1.18;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   margin: 0;
-  margin-block-start: clamp(3rem, 2rem + 4vw, 6rem);
+  margin-block-start: clamp(3rem, 2rem + 4vw, 5.5rem);
   max-width: 100%;
 }
 
@@ -3124,23 +3129,23 @@ img {
 .hero-title-lead {
   font-family: var(--font-mono);
   font-weight: 400;
-  font-size: clamp(1.875rem, 8.5vw, 2.75rem);
+  font-size: var(--hero-lead);
   color: var(--color-hero-ink);
-  text-wrap: balance;
+  white-space: nowrap;
 }
 
 .hero-title-accent {
   font-family: var(--font-sans);
-  font-weight: 700;
-  /* 0.95x the mono size: measured x-heights of Fira Code and Inter match here, not at 1.12x. */
-  font-size: clamp(1.78125rem, 8.075vw, 2.6125rem);
+  font-weight: 800;
+  font-size: calc(var(--hero-lead) * var(--hero-accent-ratio));
   letter-spacing: -0.03em;
+  line-height: 1;
   color: var(--color-accent);
-  text-wrap: balance;
+  white-space: nowrap;
 }
 
 .hero-dek {
-  margin: 1rem 0 0;
+  margin: 0.75rem 0 0;
   max-width: 34em;
   font-family: var(--font-sans);
   font-weight: 400;
@@ -3168,9 +3173,11 @@ img {
 }
 
 @media (max-width: 639px) {
+  /* Symmetric frame: strokes on the content edges, equal inset, no hang. */
+
   .hero-intro {
-    --bracket-pad: 1rem;
-    width: calc(100% + var(--bracket-pad));
+    width: 100%;
+    max-width: none;
   }
 
   .hero-intro-copy {
@@ -3185,27 +3192,13 @@ img {
 }
 
 @media (min-width: 640px) {
-  .hero-title-lead {
-    font-size: clamp(2rem, 4.2vw, 3.5rem);
-    text-wrap: wrap;
-    white-space: nowrap;
+  .hero-title {
+    /* ~36px at 1280, held between 34 and 40. */
+    --hero-lead: clamp(2.125rem, 2.8125vw, 2.5rem);
   }
 
-  .hero-title-accent {
-    font-size: clamp(1.9rem, 3.99vw, 3.325rem);
-    white-space: nowrap;
-  }
-}
-
-@media (min-width: 1024px) {
-  .home-hero {
-    min-height: calc(100vh - var(--home-header-block));
-    min-height: calc(100dvh - var(--home-header-block));
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    /* Extra space below the group lifts it slightly above true center. */
-    padding-block: 2rem 8.5rem;
+  .hero-dek {
+    font-size: 1.125rem;
   }
 }
 
