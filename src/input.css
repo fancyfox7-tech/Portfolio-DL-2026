@@ -110,7 +110,38 @@ img {
   z-index: 1;
 }
 
-/* ── Documaster card gradient overlay — hidden by default, revealed on hover ── */
+/*
+  Resting tile shade — Omniva / VMware / Documaster bake this into the PNG.
+  Design System card is flatter, so it needs the same vignette in CSS.
+*/
+.card-tile-shade {
+  /* Stronger than the baked PNG vignette on other cards — DS tile is flatter.
+     Main wash: dark from the bottom, lightening upward.
+     Keep a very soft top wash so the tile still reads recessed. */
+  background-image:
+    linear-gradient(
+      0deg,
+      rgba(0, 0, 0, 0.55) 0%,
+      rgba(0, 0, 0, 0.22) 28%,
+      transparent 58%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(0, 0, 0, 0.14) 0%,
+      rgba(0, 0, 0, 0.04) 18%,
+      transparent 36%
+    ),
+    radial-gradient(
+      ellipse 120% 80% at 50% 50%,
+      transparent 45%,
+      rgba(0, 0, 0, 0.10) 100%
+    );
+  opacity: 1;
+  transition: opacity 0.45s var(--ease-standard);
+  pointer-events: none;
+}
+
+/* Terracotta wash — same recipe as Documaster; only on hover */
 .card-overlay-documaster {
   background-image: linear-gradient(168.85deg, rgba(71, 88, 105, 0.1) 0%, rgba(166, 61, 31, 0.15) 83.333%);
   opacity: 0;
@@ -133,6 +164,9 @@ img {
   }
   .card:hover::after {
     transform: scaleX(1);
+  }
+  .card:hover .card-tile-shade {
+    opacity: 0;
   }
   .card:hover .card-overlay-documaster {
     opacity: 1;
