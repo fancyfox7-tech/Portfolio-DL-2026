@@ -720,17 +720,6 @@ img {
 
 .home-hero {
   border-bottom: 1px solid var(--color-border);
-  /* Full viewport below the header, same idea as the original 100dvh - 70px hero. */
-  min-height: calc(100vh - var(--home-header-block));
-  min-height: calc(100dvh - var(--home-header-block));
-  padding-block: 2.25rem 4rem;
-}
-
-.home-hero-inner {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  width: 100%;
 }
 
 .hero-intro {
@@ -740,7 +729,7 @@ img {
   box-sizing: border-box;
   width: fit-content;
   max-width: 100%;
-  margin: 0;
+  margin: 0 0 clamp(2.5rem, 4vw, 4rem);
   padding: 1rem var(--bracket-pad);
   color: var(--color-text);
 }
@@ -770,7 +759,7 @@ img {
   max-width: 100%;
   font-family: var(--font-mono);
   font-weight: 400;
-  font-size: 0.875rem;
+  font-size: clamp(0.8125rem, 0.75rem + 0.3vw, 0.875rem);
   line-height: 1.35;
   text-wrap: pretty;
 }
@@ -783,72 +772,8 @@ img {
   margin-block-start: 1.35em;
 }
 
-.hero-title {
-  --hero-lead: clamp(1.25rem, 6.7vw, 1.625rem); /* ~24–26px, one line at 390 */
-  --hero-accent-ratio: 1.18;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  margin: 0;
-  margin-block-start: clamp(3rem, 2rem + 4vw, 5.5rem);
-  max-width: 100%;
-}
-
-.hero-title-lead,
-.hero-title-accent {
-  display: block;
-  max-width: 100%;
-  margin: 0;
-  line-height: 1.05;
-}
-
-.hero-title-lead {
-  font-family: var(--font-mono);
-  font-weight: 400;
-  font-size: var(--hero-lead);
-  color: var(--color-hero-ink);
-  white-space: nowrap;
-}
-
-.hero-title-accent {
-  font-family: var(--font-sans);
-  font-weight: 800;
-  font-size: calc(var(--hero-lead) * var(--hero-accent-ratio));
-  letter-spacing: -0.03em;
-  line-height: 1;
-  color: var(--color-accent);
-  white-space: nowrap;
-}
-
-.hero-dek {
-  margin: 0.75rem 0 0;
-  max-width: 34em;
-  font-family: var(--font-sans);
-  font-weight: 400;
-  font-size: 1.125rem;
-  line-height: 1.55;
-  color: var(--color-hero-body);
-  text-wrap: pretty;
-}
-
-.hero-cta {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: fit-content;
-  margin-block-start: 2rem;
-  padding: 0.625rem 1.375rem;
-  border: 1px solid transparent;
-  background: var(--color-hero-button);
-  color: #fff;
-}
-
-.hero-cta:hover {
-  background: var(--color-accent);
-}
-
 @media (max-width: 639px) {
-  /* Symmetric frame: strokes on the content edges, equal inset, no hang. */
+  /* Symmetric full-width frame on mobile. Desktop stays a narrow block on the logo edge. */
   .hero-intro {
     width: 100%;
     max-width: none;
@@ -856,23 +781,6 @@ img {
 
   .hero-intro-copy {
     width: auto;
-  }
-
-  .hero-cta {
-    width: 100%;
-    min-height: 3.25rem;
-    padding-block: 0.875rem;
-  }
-}
-
-@media (min-width: 640px) {
-  .hero-title {
-    /* ~36px at 1280, held between 34 and 40. */
-    --hero-lead: clamp(2.125rem, 2.8125vw, 2.5rem);
-  }
-
-  .hero-dek {
-    font-size: 1.125rem;
   }
 }
 
