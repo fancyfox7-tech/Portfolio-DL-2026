@@ -3143,6 +3143,22 @@ img {
   .hero-intro-copy {
     width: auto;
   }
+
+  /* A little more air under the bracket, and a full-width tap target. */
+
+  .hero-lockup {
+    margin-top: 1rem;
+  }
+
+  .hero-actions {
+    width: 100%;
+    margin-top: 0.75rem;
+  }
+
+  .hero-actions a {
+    width: 100%;
+    min-height: 3rem;
+  }
 }
 
 @media (forced-colors: active) {
