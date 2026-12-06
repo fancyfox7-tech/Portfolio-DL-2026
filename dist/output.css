@@ -3634,6 +3634,10 @@ img {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
+  .lg\:justify-center {
+    justify-content: center;
+  }
+
   .lg\:px-16 {
     padding-left: 4rem;
     padding-right: 4rem;
